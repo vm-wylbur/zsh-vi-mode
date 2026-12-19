@@ -3407,6 +3407,7 @@ function zvm_viins_undo() {
 }
 
 function zvm_set_cursor() {
+  emulate -L zsh
   # Term of vim isn't supported
   if [[ -n $VIM ]]; then
     return
@@ -3460,6 +3461,7 @@ function zvm_cursor_style() {
 
 # Update the cursor according current vi mode
 function zvm_update_cursor() {
+  emulate -L zsh
 
   # Check if we need to update the cursor style
   $ZVM_CURSOR_STYLE_ENABLED || return
@@ -3637,6 +3639,7 @@ function zvm_visual_paste_clipboard() {
 
 # Updates editor information when line pre redraw
 function zvm_zle-line-pre-redraw() {
+  emulate -L zsh
   # Fix cursor style is not updated in tmux environment, when
   # there are one more panel in the same window, the program
   # in other panel could change the cursor shape, we need to
